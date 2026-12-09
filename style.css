@@ -82,6 +82,25 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .section-options button { min-width: 47px; min-height: 42px; border: 1px solid transparent; background: transparent; color: #445678; padding: 4px 12px; border-radius: 8px; font-size: .9rem; font-weight: 700; }
 .section-options button:hover { background: #e2eaff; }
 .section-options button[aria-pressed="true"] { background: #fff; color: var(--strong-blue); border-color: var(--edge); box-shadow: 0 1px 4px #21377210; }
+.grammar-language {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 4px 12px;
+  border: 1px solid var(--edge); border-radius: 12px; background: var(--surface);
+  color: var(--strong-blue); font-weight: 700; cursor: pointer;
+}
+.grammar-language input {
+  appearance: none; width: 36px; height: 22px; margin: 0; flex: none; cursor: pointer;
+  border: 1px solid #697b9e; border-radius: 999px; background: #697b9e;
+}
+.grammar-language input::before {
+  content: ""; display: block; width: 14px; height: 14px; margin: 3px;
+  border-radius: 50%; background: white;
+}
+.grammar-language input:checked { border-color: var(--blue); background: var(--blue); }
+.grammar-language input:checked::before { transform: translateX(14px); }
+@media (forced-colors: active) {
+  .grammar-language input { appearance: auto; width: 20px; height: 20px; }
+  .grammar-language input::before { display: none; }
+}
 .unit-group + .unit-group { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--edge); }
 .unit-group h3 { font-size: 1.4rem; letter-spacing: -.026em; }
 .unit-group h3 span { color: var(--blue); }
@@ -116,6 +135,10 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .grammar-lessons { display: grid; gap: 14px; margin-top: 12px; }
 .grammar-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
 .grammar-heading h4 { display: inline; margin-left: 8px; font-size: 1.2rem; overflow-wrap: anywhere; }
+.grammar-translation {
+  display: block; margin-top: 3px; color: #405271; font-size: .9em; overflow-wrap: anywhere;
+}
+.grammar-heading h4 .grammar-translation { margin-left: 8px; font-weight: 700; }
 .grammar-heading p { color: var(--muted); font-size: .9rem; }
 .grammar-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
 .grammar-notes > div { padding: 12px 14px; border: 1px solid var(--edge); border-radius: 10px; overflow-wrap: anywhere; }

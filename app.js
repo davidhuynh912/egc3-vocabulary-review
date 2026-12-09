@@ -79,6 +79,7 @@ let deck = [];
 let cardIndex = 0;
 let revealed = false;
 let autoPronounce = load("auto-pronounce", false) === true;
+let grammarBilingual = load("grammar-bilingual", false) === true;
 let feedbackID = null;
 let completed = false;
 let selectedGrammarLesson = "";
@@ -129,6 +130,7 @@ function updateChrome() {
   $("#mode-title").textContent = modes[mode][0];
   $("#mode-description").textContent = modes[mode][1];
   $("#search-wrap").hidden = mode !== "vocabulary";
+  $("#grammar-language-wrap").hidden = mode !== "grammar";
   const allOption = mode === "practice" ? [] : [["all", "All units"]];
   const options = [...allOption, ...Object.entries(vocabulary.units)];
   const selected = chosenUnit();
@@ -217,31 +219,56 @@ function vocabularyView() {
     : empty("No matching words", "Try another search term, unit or skill.");
 }
 
-function grammarFormTable(title, columns, rows) {
+function grammarText(english, vietnamese) {
+  const translation = grammarBilingual && vietnamese
+    ? `<span class="grammar-translation" lang="vi">${text(vietnamese)}</span>` : "";
+  return text(english) + translation;
+}
+
+function grammarFormTable(title, columns, rows, translated = {}) {
   return `<table>
-    <caption>${text(title)}</caption>
-    <thead><tr>${columns.map(column => `<th scope="col">${text(column)}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${text(label)}</th>
-      ${cells.map(cell => `<td>${text(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+    <caption>${grammarText(title, translated.title)}</caption>
+    <thead><tr>${columns.map((column, index) => `<th scope="col">${grammarText(column, translated.columns?.[index])}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([label, ...cells], index) => {
+      const [translatedLabel, ...translatedCells] = translated.rows?.[index] ?? [];
+      return `<tr><th scope="row">${grammarText(label, translatedLabel)}</th>
+        ${cells.map((cell, column) => `<td>${grammarText(cell, translatedCells[column])}</td>`).join("")}</tr>`;
+    }).join("")}</tbody>
   </table>`;
 }
 
-function grammarForm(lesson) {
+function grammarForm(lesson, translated) {
   const forms = ["Affirmative", "Negative", "Yes/No Question", "Wh- Question"];
+  const formsVi = ["Khẳng định", "Phủ định", "Câu hỏi Có/Không", "Câu hỏi có từ để hỏi"];
   const tables = Object.entries(lesson.formTables ?? {}).map(([tense, examples]) => {
     const { title, patterns, note, subjectQuestion } = grammarTenseForms[tense];
     const rows = forms.map((form, index) => [form, patterns[index], examples[index]]);
+    const tenseVi = grammarTenseFormsVi[tense];
+    const examplesVi = translated.formTables?.[tense];
+    const tableVi = {
+      title: tenseVi.title,
+      columns: ["Dạng câu", "Công thức", "Ví dụ"],
+      rows: formsVi.map((form, index) => [form, tenseVi.patterns[index], examplesVi?.[index]]),
+    };
     return `<div class="grammar-form-table tense-form">
-      ${grammarFormTable(title, ["Form", "Structure", "Example"], rows)}
+      ${grammarFormTable(title, ["Form", "Structure", "Example"], rows, tableVi)}
       <p><strong>Wh- questions about the subject</strong><br>
-        The question word or phrase takes the subject’s place. <em>${text(subjectQuestion)}</em></p>
-      ${note ? `<p>${text(note)}</p>` : ""}
+        The question word or phrase takes the subject’s place. <em>${text(subjectQuestion)}</em>
+        ${grammarBilingual ? `<span class="grammar-translation" lang="vi">
+          <strong>Câu hỏi Wh- về chủ ngữ</strong><br>
+          Từ hoặc cụm từ để hỏi đứng ở vị trí chủ ngữ. <em>${text(tenseVi.subjectQuestion)}</em>
+        </span>` : ""}</p>
+      ${note ? `<p>${grammarText(note, tenseVi.note)}</p>` : ""}
     </div>`;
   }).join("");
   const quantityTable = lesson.quantityTable ? `<div class="grammar-form-table">
-    ${grammarFormTable("Determiners by noun type", ["Noun type", "Determiners", "Examples"], lesson.quantityTable)}
+    ${grammarFormTable("Determiners by noun type", ["Noun type", "Determiners", "Examples"], lesson.quantityTable, {
+      title: "Từ hạn định theo loại danh từ",
+      columns: ["Loại danh từ", "Từ hạn định", "Ví dụ"],
+      rows: translated.quantityTable,
+    })}
   </div>` : "";
-  return `${tables}${quantityTable}<ul>${lesson.form.map(rule => `<li>${text(rule)}</li>`).join("")}</ul>`;
+  return `${tables}${quantityTable}<ul>${lesson.form.map((rule, index) => `<li>${grammarText(rule, translated.form[index])}</li>`).join("")}</ul>`;
 }
 
 function grammarView() {
@@ -250,23 +277,27 @@ function grammarView() {
   content.innerHTML = units.map(unitID => {
     const unitLessons = lessons.filter(lesson => String(lesson.unit) === unitID);
     if (!unitLessons.length) return "";
-    const cards = unitLessons.map(lesson => `
+    const cards = unitLessons.map(lesson => {
+      const key = grammarLessonKey(lesson);
+      const translated = grammarLessonsVi[key];
+      return `
       <article class="panel grammar-lesson">
         <header class="grammar-heading">
-          <div>${pill(lesson.section)}<h4>${text(lesson.title)}</h4></div>
+          <div>${pill(lesson.section)}<h4>${grammarText(lesson.title, translated.title)}</h4></div>
           <p>${lesson.supplement ? "Writing skill" : "Grammar"} · p. ${lesson.page}</p>
         </header>
         <dl class="grammar-notes">
-          <div class="grammar-form"><dt>Form</dt><dd>${grammarForm(lesson)}</dd></div>
-          <div><dt>Meaning</dt><dd>${text(lesson.meaning)}</dd></div>
-          <div><dt>Use</dt><dd>${text(lesson.use)}</dd></div>
+          <div class="grammar-form"><dt>${grammarText("Form", "Cấu trúc")}</dt><dd>${grammarForm(lesson, translated)}</dd></div>
+          <div><dt>${grammarText("Meaning", "Ý nghĩa")}</dt><dd>${grammarText(lesson.meaning, translated.meaning)}</dd></div>
+          <div><dt>${grammarText("Use", "Cách dùng")}</dt><dd>${grammarText(lesson.use, translated.use)}</dd></div>
         </dl>
         <div class="grammar-examples">
-          <h5>Examples</h5>
-          <ul>${lesson.examples.map(example => `<li>${text(example)}</li>`).join("")}</ul>
+          <h5>${grammarText("Examples", "Ví dụ")}</h5>
+          <ul>${lesson.examples.map((example, index) => `<li>${grammarText(example, translated.examples[index])}</li>`).join("")}</ul>
         </div>
-        <a class="button lesson-practice" href="#grammar-practice" data-grammar-lesson="${grammarLessonKey(lesson)}">Practise this lesson</a>
-      </article>`).join("");
+        <a class="button lesson-practice" href="#grammar-practice" data-grammar-lesson="${key}">Practise this lesson</a>
+      </article>`;
+    }).join("");
     return `<section class="unit-group"><h3><span>Unit ${unitID}</span> · ${text(vocabulary.units[unitID])}</h3>
       <div class="grammar-lessons">${cards}</div></section>`;
   }).join("");
@@ -676,6 +707,13 @@ $("#unit-options").addEventListener("click", event => {
   if (button) selectUnit(button.dataset.unit, true);
 });
 $("#unit-select").addEventListener("change", event => selectUnit(event.target.value, false));
+const grammarLanguage = $("#grammar-language");
+grammarLanguage.checked = grammarBilingual;
+grammarLanguage.addEventListener("change", () => {
+  grammarBilingual = grammarLanguage.checked;
+  save("grammar-bilingual", grammarBilingual);
+  if (mode === "grammar") grammarView();
+});
 $(".section-options").addEventListener("click", event => {
   const button = event.target.closest("[data-section]");
   if (!button || button.dataset.section === section) return;

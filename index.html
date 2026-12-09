@@ -7,13 +7,14 @@
   <meta name="description" content="Review Skillful 2 vocabulary and grammar across ten units with bilingual word lists, flashcards and practice.">
   <title>David’s Review Hub</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=quantity-forms">
+  <link rel="stylesheet" href="style.css?v=bilingual-grammar">
   <script defer src="vocabulary.js"></script>
   <script defer src="grammar.js?v=quantity-forms"></script>
+  <script defer src="grammar-vi.js"></script>
   <script defer src="grammar-practice.js"></script>
   <script defer src="questions.js"></script>
   <script defer src="audio-clips.js?v=isabella-phrases"></script>
-  <script defer src="app.js?v=quantity-forms"></script>
+  <script defer src="app.js?v=bilingual-grammar"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to study content</a>
@@ -82,6 +83,10 @@
             <button type="button" data-section="LS" aria-label="LS — Listening–Speaking">LS</button>
             <button type="button" data-section="WR" aria-label="WR — Writing–Reading">WR</button>
           </div>
+          <label class="grammar-language" id="grammar-language-wrap" hidden>
+            <input type="checkbox" role="switch" id="grammar-language" aria-controls="study-content">
+            <span>English + <span lang="vi">Tiếng Việt</span></span>
+          </label>
         </div>
         <div id="study-content"></div>
       </section>
