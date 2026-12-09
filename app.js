@@ -217,24 +217,31 @@ function vocabularyView() {
     : empty("No matching words", "Try another search term, unit or skill.");
 }
 
+function grammarFormTable(title, columns, rows) {
+  return `<table>
+    <caption>${text(title)}</caption>
+    <thead><tr>${columns.map(column => `<th scope="col">${text(column)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${text(label)}</th>
+      ${cells.map(cell => `<td>${text(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
 function grammarForm(lesson) {
   const forms = ["Affirmative", "Negative", "Yes/No Question", "Wh- Question"];
   const tables = Object.entries(lesson.formTables ?? {}).map(([tense, examples]) => {
     const { title, patterns, note, subjectQuestion } = grammarTenseForms[tense];
-    const rows = forms.map((form, index) => `
-      <tr><th scope="row">${form}</th><td>${text(patterns[index])}</td><td>${text(examples[index])}</td></tr>`).join("");
-    return `<div class="tense-form">
-      <table>
-        <caption>${text(title)}</caption>
-        <thead><tr><th scope="col">Form</th><th scope="col">Structure</th><th scope="col">Example</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
+    const rows = forms.map((form, index) => [form, patterns[index], examples[index]]);
+    return `<div class="grammar-form-table tense-form">
+      ${grammarFormTable(title, ["Form", "Structure", "Example"], rows)}
       <p><strong>Wh- questions about the subject</strong><br>
         The question word or phrase takes the subject’s place. <em>${text(subjectQuestion)}</em></p>
       ${note ? `<p>${text(note)}</p>` : ""}
     </div>`;
   }).join("");
-  return `${tables}<ul>${lesson.form.map(rule => `<li>${text(rule)}</li>`).join("")}</ul>`;
+  const quantityTable = lesson.quantityTable ? `<div class="grammar-form-table">
+    ${grammarFormTable("Determiners by noun type", ["Noun type", "Determiners", "Examples"], lesson.quantityTable)}
+  </div>` : "";
+  return `${tables}${quantityTable}<ul>${lesson.form.map(rule => `<li>${text(rule)}</li>`).join("")}</ul>`;
 }
 
 function grammarView() {

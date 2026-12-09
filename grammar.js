@@ -143,7 +143,12 @@ const grammarLessons = [
   },
   {
     unit: 5, section: "WR", page: 93, title: "Determiners of quantity",
-    form: ["Use many, a few, very few and too many with plural count nouns. Use much, a little and too much with uncountable nouns. Use a lot of, hardly any or no with either type.", "Much is common in questions and negatives. A lot of is common in affirmative sentences."],
+    quantityTable: [
+      ["Plural count nouns", "many, a few, very few, too many", "a few trees, too many cars"],
+      ["Non-count nouns", "much, a little, too much", "a little space, too much traffic"],
+      ["Both", "a lot of, hardly any, no", "a lot of trees, a lot of traffic"],
+    ],
+    form: ["Much is common in questions and negatives. A lot of is common in affirmative sentences.", "No can also go before a singular count noun: no bus."],
     meaning: "These determiners describe quantity, from none or very little to a large amount. Too marks a quantity that is higher than wanted.",
     use: "Use them to describe changes and conditions. Identify whether the noun is countable before choosing the determiner.",
     examples: ["There weren’t many trees in the old plan.", "There was too much traffic near the school."],
