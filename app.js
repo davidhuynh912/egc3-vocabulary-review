@@ -38,6 +38,7 @@ const modes = {
   flashcards: ["Flashcards", "Recall the meaning, then flip the card to check."],
   practice: ["Vocabulary Practice", "Choose the word or phrase that best completes each sentence."],
   "grammar-practice": ["Grammar Practice", "Choose a lesson and practise using the grammar in context."],
+  "mock-tests": ["Mock Tests", "Test your vocabulary and grammar from Units 1–10."],
 };
 const units = Object.keys(vocabulary.units);
 const entries = new Map(vocabulary.entries.map(entry => [entry.id, entry]));
@@ -129,6 +130,11 @@ function updateChrome() {
   if (mode === "home") return;
   $("#mode-title").textContent = modes[mode][0];
   $("#mode-description").textContent = modes[mode][1];
+  const isMock = mode === "mock-tests";
+  $("#study-page").classList.toggle("mock-workspace", isMock);
+  $(".unit-panel").hidden = isMock;
+  $(".filters").hidden = isMock;
+  if (isMock) return;
   $("#search-wrap").hidden = mode !== "vocabulary";
   $("#grammar-language-wrap").hidden = mode !== "grammar";
   const allOption = mode === "practice" ? [] : [["all", "All units"]];
@@ -557,6 +563,7 @@ function render() {
   else if (mode === "flashcards") flashView();
   else if (mode === "practice") practiceView();
   else if (mode === "grammar-practice") grammarPracticeView();
+  else if (mode === "mock-tests") renderMockTests();
 }
 
 function resetView() {
@@ -744,13 +751,17 @@ content.addEventListener("click", event => {
     selectedGrammarLesson = lessonLink.dataset.grammarLesson;
     selectedGrammarType = "all";
   }
-  if (mode === "grammar-practice") handleGrammarAction(event);
+  if (mode === "mock-tests") handleMockClick(event);
+  else if (mode === "grammar-practice") handleGrammarAction(event);
   else handleAction(event);
 });
 content.addEventListener("submit", event => {
   if (event.target.id !== "grammar-response") return;
   event.preventDefault();
   submitGrammarAnswer(event.target.elements.grammarAnswer.value);
+});
+content.addEventListener("input", event => {
+  if (mode === "mock-tests") handleMockInput(event);
 });
 flashSpeedDialog.addEventListener("cancel", event => event.preventDefault());
 flashSpeedDialog.addEventListener("click", event => {
