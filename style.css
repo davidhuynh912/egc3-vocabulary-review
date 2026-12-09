@@ -224,6 +224,10 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 }
 .question { margin: 13px 0 16px; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.45; font-weight: 700; }
 .question .blank { color: var(--blue); letter-spacing: .04em; }
+.level-badge {
+  display: inline-block; padding: 1px 7px; border-radius: 999px; background: #e8efff; color: var(--strong-blue);
+  font-size: .8rem; font-weight: 700;
+}
 .workspace.mock-workspace { grid-template-columns: minmax(0, 1fr); }
 .mock-overview, .mock-results { display: grid; gap: 12px; }
 .mock-overview { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }

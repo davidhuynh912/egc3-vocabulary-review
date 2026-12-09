@@ -18,7 +18,7 @@ function renderMockTests() {
       return `<article class="panel mock-card">
         <h3>Mock Test ${index + 1}</h3>
         <p>Units 1–10 · 20 Vocabulary + 20 Grammar</p>
-        <p>${previous?.phase === "results" ? `Score ${mockScore(previous)}/40` : "24 B1 · 12 B2 · 4 C1"}</p>
+        <p>${previous?.phase === "results" ? `Score ${mockScore(previous)}/40` : "24 B1 · 14 B2 · 2 C1"}</p>
         ${mockButton("open", label, { primary: true, value: index })}
       </article>`;
     }).join("")}</div>`;

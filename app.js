@@ -42,7 +42,9 @@ const modes = {
 };
 const units = Object.keys(vocabulary.units);
 const entries = new Map(vocabulary.entries.map(entry => [entry.id, entry]));
-const questionsByAnswer = new Map(questions.map(question => [question.answer, question]));
+const vocabularyPracticeQuestions = buildVocabularyPractice(questions);
+const questionsByAnswer = new Map(vocabularyPracticeQuestions.map(question => [question.answer, question]));
+const practiceResponseKey = "responses-practice-levels";
 const $ = selector => document.querySelector(selector);
 const content = $("#study-content");
 const step = 6;
@@ -90,7 +92,9 @@ const grammarAttempts = new Map();
 const grammarDecks = new Map();
 let reviewed = new Set(load("reviewed", []).filter(id => entries.has(id)));
 let learned = new Set(load("learned", []).filter(id => entries.has(id)));
-let responses = Object.fromEntries(Object.entries(load("responses", {})).filter(([id, choice]) =>
+const previousPractice = load(practiceResponseKey, null) ?? Object.fromEntries(
+  Object.entries(load("responses", {})).filter(([id]) => questionsByAnswer.get(id)?.level === "B1"));
+let responses = Object.fromEntries(Object.entries(previousPractice).filter(([id, choice]) =>
   questionsByAnswer.get(id)?.choices.includes(choice)));
 
 function icon(name) {
@@ -374,7 +378,7 @@ function flipCard(button) {
 }
 
 function questionList() {
-  return questions.filter(question => matches(entries.get(question.answer), practiceUnit));
+  return vocabularyPracticeQuestions.filter(question => matches(entries.get(question.answer), practiceUnit));
 }
 
 function tally(list) {
@@ -394,7 +398,7 @@ function practiceView() {
   const { answered, correct } = tally(list);
   const current = list.find(q => q.answer === feedbackID) || list.find(q => !Object.hasOwn(responses, q.answer));
   const totals = Object.keys(sections).map(code => {
-    const subset = questions.filter(q => {
+    const subset = vocabularyPracticeQuestions.filter(q => {
       const answer = entries.get(q.answer);
       return String(answer.unit) === practiceUnit && answer.section === code;
     });
@@ -426,12 +430,14 @@ function practiceView() {
   }).join("");
   const sentence = text(current.prompt).replace("_____", '<span class="blank" aria-label="blank">_____</span>');
   content.innerHTML = `<div class="panel">${meter}
-    <div class="quiz-meta"><span>Question ${list.indexOf(current) + 1} of ${list.length}</span>${pill(answer.section)}</div>
+    <div class="quiz-meta"><span>Question ${list.indexOf(current) + 1} of ${list.length}</span>
+      <span>${pill(answer.section)} <span class="level-badge">${current.level}</span></span></div>
     <h3 class="question" data-focus tabindex="-1">${sentence}</h3>
     <div class="answers" role="group" aria-label="Answer choices">${buttons}</div>
     ${chosen ? `<div class="feedback ${right ? "right" : "wrong"}" tabindex="-1" data-feedback>
       <p><strong>${right ? "Correct!" : `Incorrect. The correct answer is ${text(answer.word)}.`}</strong></p>
       <p><strong>${text(answer.word)}</strong> <span class="pos">${text(answer.pos)}</span> means ${text(answer.en)}${/[.!?]$/.test(answer.en) ? "" : "."}</p>
+      ${current.explanation ? `<p>${text(current.explanation)}</p>` : ""}
     </div>` : ""}
     <div class="controls">
       ${chosen ? `<button class="button primary" data-action="next-question">${answered === list.length ? "View results" : "Next question"}</button>` : ""}
@@ -442,7 +448,7 @@ function practiceView() {
 function grammarQuestionList() {
   if (!grammarDecks.has(selectedGrammarLesson)) {
     const lesson = grammarLessons.find(item => grammarLessonKey(item) === selectedGrammarLesson);
-    grammarDecks.set(selectedGrammarLesson, grammarExercises(lesson).map(question => ({
+    grammarDecks.set(selectedGrammarLesson, grammarPracticeExercises(lesson).map(question => ({
       ...question, options: shuffle(question.options),
     })));
   }
@@ -496,7 +502,7 @@ function grammarPracticeView() {
     choice: "Choose the best answer to complete the sentence.",
     fill: "Type the words or punctuation that go in the blank.",
     correction: "Read the sentence with the error, then choose the corrected version.",
-    apply: "Replace the text in brackets and type the entire corrected sentence.",
+    apply: current.level === "C1" ? "Rewrite the text as instructed." : "Replace the text in brackets and type the entire corrected sentence.",
   };
   const answerControls = current.options.length ? `<div class="answers" role="group" aria-label="Answer choices">
     ${current.options.map((option, index) => {
@@ -513,7 +519,8 @@ function grammarPracticeView() {
       ${attempt.right ? "" : ` Correct answer <strong>${text(current.answers[0])}</strong>`}</p>
       <p>${text(current.explanation)}</p></div>` : "";
   content.innerHTML = `${filters}<div class="panel">${meter}
-    <div class="quiz-meta"><span>Question ${list.indexOf(current) + 1} of ${list.length}</span><span>${grammarExerciseTypes[current.type].label}</span></div>
+    <div class="quiz-meta"><span>Question ${list.indexOf(current) + 1} of ${list.length}</span>
+      <span>${grammarExerciseTypes[current.type].label} <span class="level-badge">${current.level}</span></span></div>
     <p class="grammar-prompt">${instructions[current.type]} ${text(current.cue)}</p>
     <h3 class="question" tabindex="-1" data-grammar-focus>${prompt}</h3>
     ${answerControls}${feedback}
@@ -686,7 +693,7 @@ function handleAction(event) {
   } else if (mode === "practice") {
     if (action === "answer" && !Object.hasOwn(responses, question)) {
       responses[question] = id;
-      save("responses", responses);
+      save(practiceResponseKey, responses);
       feedbackID = question;
       render();
       content.querySelector("[data-feedback]")?.focus();
@@ -696,7 +703,7 @@ function handleAction(event) {
           delete responses[answer];
           quizChoices.delete(answer);
         }
-        save("responses", responses);
+        save(practiceResponseKey, responses);
       }
       feedbackID = null;
       completed = action !== "retry" && questionList().every(q => Object.hasOwn(responses, q.answer));
