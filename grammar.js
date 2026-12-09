@@ -1,5 +1,69 @@
 "use strict";
 
+const grammarTenseForms = {
+  simplePast: {
+    title: "Simple Past",
+    patterns: [
+      "Subject + past form",
+      "Subject + did not + base verb",
+      "Did + subject + base verb?",
+      "Wh-word + did + subject + base verb?",
+    ],
+    note: "With be, use was/were in statements, wasn’t/weren’t in negatives, and put was/were before the subject in questions. For example: The road was open. The road wasn’t open. Was the road open? When was the road open?",
+    subjectQuestion: "Who opened the bridge?",
+  },
+  presentPerfect: {
+    title: "Present Perfect Simple",
+    subjectQuestion: "Who has chosen a topic?",
+    patterns: [
+      "Subject + have/has + past participle",
+      "Subject + have/has + not + past participle",
+      "Have/Has + subject + past participle?",
+      "Wh-word + have/has + subject + past participle?",
+    ],
+  },
+  pastProgressive: {
+    title: "Past Progressive",
+    subjectQuestion: "Who was waiting for the guide?",
+    patterns: [
+      "Subject + was/were + verb-ing",
+      "Subject + was/were + not + verb-ing",
+      "Was/Were + subject + verb-ing?",
+      "Wh-word + was/were + subject + verb-ing?",
+    ],
+  },
+  pastPerfect: {
+    title: "Past Perfect",
+    subjectQuestion: "Who had restored the painting?",
+    patterns: [
+      "Subject + had + past participle",
+      "Subject + had + not + past participle",
+      "Had + subject + past participle?",
+      "Wh-word + had + subject + past participle?",
+    ],
+  },
+  presentPerfectPassive: {
+    title: "Present Perfect Passive",
+    subjectQuestion: "Which parks have been opened?",
+    patterns: [
+      "Subject + have/has + been + past participle",
+      "Subject + have/has + not + been + past participle",
+      "Have/Has + subject + been + past participle?",
+      "Wh-word + have/has + subject + been + past participle?",
+    ],
+  },
+  pastPerfectPassive: {
+    title: "Past Perfect Passive",
+    subjectQuestion: "What had been removed by noon?",
+    patterns: [
+      "Subject + had + been + past participle",
+      "Subject + had + not + been + past participle",
+      "Had + subject + been + past participle?",
+      "Wh-word + had + subject + been + past participle?",
+    ],
+  },
+};
+
 const grammarLessons = [
   {
     unit: 1, section: "LS", page: 21, title: "Discourse markers for adding reasons or details",
@@ -52,6 +116,9 @@ const grammarLessons = [
   },
   {
     unit: 4, section: "LS", page: 75, title: "Simple past: ordering past events",
+    formTables: {
+      simplePast: ["The council opened a new bridge.", "The council didn’t open a new bridge.", "Did the council open a new bridge?", "When did the council open the new bridge?"],
+    },
     form: ["Use simple past in both clauses with before, after or once to order completed events.", "Use because, since or as + clause for a reason. Use so that + clause or in order to + base verb for a purpose."],
     meaning: "Time clauses show when events happened. Reason clauses say why an event happened. Purpose clauses say what someone wanted to achieve.",
     use: "Use these patterns to report a timeline and explain the reasons or intentions behind changes.",
@@ -59,7 +126,10 @@ const grammarLessons = [
   },
   {
     unit: 4, section: "WR", page: 75, title: "Simple past: irregular verbs",
-    form: ["In affirmative sentences, use subject + past form, such as sold, rose or fell. In negatives, use subject + didn’t + base verb.", "Use from X to Y for the start and end values, or between X and Y for two time points."],
+    formTables: {
+      simplePast: ["Online sales rose in May.", "Online sales didn’t rise in May.", "Did online sales rise in May?", "When did online sales rise?"],
+    },
+    form: ["Common irregular past forms include sold, rose and fell. After did or didn’t, use the base form: sell, rise or fall.", "Use from X to Y for the start and end values, or between X and Y for two time points."],
     meaning: "The simple past presents a completed action, a past habit or a change in a finished period.",
     use: "Use past forms to describe past trends. Keep the base verb after didn’t, even when the affirmative past form is irregular.",
     examples: ["Online sales rose from 200 to 350 orders between March and May.", "In-store sales didn’t rise over the same period."],
@@ -94,28 +164,41 @@ const grammarLessons = [
   },
   {
     unit: 7, section: "LS", page: 129, title: "The present perfect tense with adverbs",
-    form: ["Use have / has + past participle. Put already, ever and never before the participle. Use ever mainly in questions.", "Put yet at the end of a question or negative clause. In a negative statement, put still before haven’t or hasn’t."],
+    formTables: {
+      presentPerfect: ["She has already chosen a topic.", "She hasn’t chosen a topic yet.", "Has she chosen a topic yet?", "Which topic has she chosen?"],
+    },
+    form: ["Put already, ever and never before the participle. Use ever mainly in questions.", "Put yet at the end of a question or negative clause. In a negative statement, put still before haven’t or hasn’t."],
     meaning: "The present perfect talks about experiences or past events when the exact time is not important. The adverbs show whether something has happened or is still expected.",
     use: "Use it to ask about experiences, talk about what is done and check what remains to do.",
     examples: ["Have you ever given a speech to a large audience?", "I still haven’t finished my notes, but I’ve already chosen my topic."],
   },
   {
     unit: 7, section: "WR", page: 129, title: "Present perfect simple",
-    form: ["Subject + have / has + past participle. Use for + a length of time and since + a starting point.", "Use recently or always to add time information when appropriate."],
+    formTables: {
+      presentPerfect: ["They have lived here for five years.", "They haven’t lived here for long.", "Have they lived here for five years?", "How long have they lived here?"],
+    },
+    form: ["Use for + a length of time and since + a starting point.", "Use recently or always to add time information when appropriate."],
     meaning: "The present perfect connects a past event, experience or state to the present without placing it at a finished past time.",
     use: "Use it to describe an ongoing state, a recent development or findings relevant to a current discussion.",
     examples: ["She has been afraid of heights since she was six.", "Researchers have recently examined how sleep affects stress."],
   },
   {
     unit: 8, section: "LS", page: 147, title: "The past progressive",
-    form: ["Subject + was / were + verb-ing. Combine it with simple past using when or while to describe two events in a story."],
+    formTables: {
+      pastProgressive: ["They were waiting for the guide.", "They weren’t waiting for the guide.", "Were they waiting for the guide?", "Who were they waiting for?"],
+    },
+    form: ["Combine the past progressive with the simple past using when or while to describe two events in a story."],
     meaning: "The past progressive shows an action already in progress. The simple past can show the shorter event that happened during or interrupted it.",
     use: "Use the past progressive to set the scene, then the simple past to tell what happened next.",
     examples: ["I was crossing the road when the lights went out.", "While we were waiting for the guide, we heard someone calling for help."],
   },
   {
     unit: 8, section: "WR", page: 147, title: "Past perfect and simple past",
-    form: ["For the earlier event, use subject + had / hadn’t + past participle. For the later past event, use subject + simple past. In simple past negatives, use didn’t + base verb."],
+    formTables: {
+      pastPerfect: ["The team had restored the painting before the museum opened.", "The team hadn’t restored the painting before the museum opened.", "Had the team restored the painting before the museum opened?", "What had the team restored before the museum opened?"],
+      simplePast: ["The museum opened at ten.", "The museum didn’t open at ten.", "Did the museum open at ten?", "When did the museum open?"],
+    },
+    form: ["Use the past perfect for an event before a past reference point. Use the simple past for the later event on the narrative timeline."],
     meaning: "The past perfect points back to an event completed before another point in the past. The simple past places a finished event on the main timeline.",
     use: "Use the past perfect to make the order clear when a story mentions an earlier event after introducing a later one.",
     examples: ["By the time the museum opened, the team had restored the painting.", "The curator showed visitors a room they hadn’t seen before."],
@@ -129,7 +212,11 @@ const grammarLessons = [
   },
   {
     unit: 9, section: "WR", page: 165, title: "The passive: present and past perfect",
-    form: ["Use have / has + been + past participle for the present perfect passive and had + been + past participle for the past perfect passive.", "Put not after have, has or had to make a negative. Use by + the person or organisation when the agent matters."],
+    formTables: {
+      presentPerfectPassive: ["Three parks have been opened this year.", "The new parks haven’t been opened yet.", "Have the new parks been opened yet?", "How many parks have been opened this year?"],
+      pastPerfectPassive: ["The waste had been removed by noon.", "The waste hadn’t been removed by noon.", "Had the waste been removed by noon?", "When had the waste been removed?"],
+    },
+    form: ["Use by + the person or organisation when the agent matters."],
     meaning: "The present perfect passive connects a completed action to now. The past perfect passive places it before another past point. Both focus on what received the action.",
     use: "Use these forms for reports and conclusions when the result or object matters more than the person who did the work.",
     examples: ["Three new protected areas have been created this year.", "By the time the inspection began, the waste had already been removed."],

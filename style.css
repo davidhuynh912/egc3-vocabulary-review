@@ -124,6 +124,23 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .grammar-notes ul, .grammar-examples ul { margin: 0; padding-left: 1.25em; }
 .grammar-notes li + li, .grammar-examples li + li { margin-top: 5px; }
 .grammar-notes .grammar-form { grid-column: 1 / -1; background: #eef3ff; }
+.tense-form { margin: 8px 0 14px; }
+.tense-form table {
+  width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface);
+}
+.tense-form caption { padding-bottom: 5px; color: var(--strong-blue); font-weight: 800; text-align: left; }
+.tense-form th, .tense-form td {
+  padding: 7px 9px; border: 1px solid var(--edge); text-align: left; vertical-align: top;
+}
+.tense-form thead th { color: var(--strong-blue); background: #e3ebff; }
+.tense-form thead th:first-child { width: 24%; }
+.tense-form tbody th { background: #f6f8ff; }
+.tense-form p { margin-top: 6px; font-size: .9rem; }
+@media (max-width: 500px) {
+  .tense-form table { font-size: .875rem; }
+  .tense-form th, .tense-form td { padding: 5px 4px; }
+  .tense-form thead th:first-child { width: 30%; }
+}
 .grammar-examples { margin-top: 12px; padding: 12px 14px; background: #f2f5fc; border-radius: 10px; }
 .lesson-practice { margin-top: 14px; }
 .grammar-practice-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }

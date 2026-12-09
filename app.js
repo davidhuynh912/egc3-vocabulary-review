@@ -217,6 +217,26 @@ function vocabularyView() {
     : empty("No matching words", "Try another search term, unit or skill.");
 }
 
+function grammarForm(lesson) {
+  const forms = ["Affirmative", "Negative", "Yes/No Question", "Wh- Question"];
+  const tables = Object.entries(lesson.formTables ?? {}).map(([tense, examples]) => {
+    const { title, patterns, note, subjectQuestion } = grammarTenseForms[tense];
+    const rows = forms.map((form, index) => `
+      <tr><th scope="row">${form}</th><td>${text(patterns[index])}</td><td>${text(examples[index])}</td></tr>`).join("");
+    return `<div class="tense-form">
+      <table>
+        <caption>${text(title)}</caption>
+        <thead><tr><th scope="col">Form</th><th scope="col">Structure</th><th scope="col">Example</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p><strong>Wh- questions about the subject</strong><br>
+        The question word or phrase takes the subject’s place. <em>${text(subjectQuestion)}</em></p>
+      ${note ? `<p>${text(note)}</p>` : ""}
+    </div>`;
+  }).join("");
+  return `${tables}<ul>${lesson.form.map(rule => `<li>${text(rule)}</li>`).join("")}</ul>`;
+}
+
 function grammarView() {
   const lessons = grammarLessons.filter(lesson => matches(lesson));
   $("#scope-count").textContent = `${lessons.length} ${lessons.length === 1 ? "lesson" : "lessons"}`;
@@ -230,7 +250,7 @@ function grammarView() {
           <p>${lesson.supplement ? "Writing skill" : "Grammar"} · p. ${lesson.page}</p>
         </header>
         <dl class="grammar-notes">
-          <div class="grammar-form"><dt>Form</dt><dd><ul>${lesson.form.map(rule => `<li>${text(rule)}</li>`).join("")}</ul></dd></div>
+          <div class="grammar-form"><dt>Form</dt><dd>${grammarForm(lesson)}</dd></div>
           <div><dt>Meaning</dt><dd>${text(lesson.meaning)}</dd></div>
           <div><dt>Use</dt><dd>${text(lesson.use)}</dd></div>
         </dl>
