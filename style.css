@@ -112,6 +112,8 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .word-card, .panel { background: white; border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 2px 5px #28478006; }
 .word-card { padding: 15px; }
 .word-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.word-head-main, .word-title h5 { min-width: 0; }
+.word-title { display: flex; align-items: baseline; gap: 6px; }
 .word-head h5 { margin: 0; font-size: 1.18rem; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .word-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
 .pos { font-size: .81rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; color: #4b5e82; background: #edf2fb; }
@@ -238,9 +240,9 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: 5px 8px; max-width: 100%; min-width: 0;
 }
-.flash-cefr {
+.cefr-badge {
   display: inline-block; padding: 1px 7px; border-radius: 6px;
-  background: #dce6ff; color: #253d9e; font-size: .8rem; font-weight: 800; white-space: nowrap;
+  background: #dce6ff; color: #253d9e; font-size: .8rem; font-weight: 800; white-space: nowrap; flex: none;
 }
 .flash-word { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.2; font-weight: 800; letter-spacing: -.034em; overflow-wrap: anywhere; max-width: 100%; }
 .flash-back-word { max-width: 100%; font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }

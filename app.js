@@ -180,7 +180,7 @@ function metadata(entry) {
 }
 
 function cefrBadge(level) {
-  return level ? `<span class="flash-cefr" aria-label="CEFR ${text(level)}">${text(level)}</span>` : "";
+  return level ? `<span class="cefr-badge" aria-label="CEFR ${text(level)}">${text(level)}</span>` : "";
 }
 
 function definitions(entry, level = "") {
@@ -208,9 +208,13 @@ function wordFamilyMarkup(family = "") {
 }
 
 function wordCard(entry) {
+  const level = flashcardCefrLevels[entry.id];
   return `<article class="word-card">
-    <header class="word-head"><div><h5>${text(entry.word || "Word unavailable")}</h5>${metadata(entry)}</div>${speaker(entry)}</header>
-    ${definitions(entry)}
+    <header class="word-head"><div class="word-head-main">
+      <div class="word-title">${cefrBadge(level)}<h5>${text(entry.word || "Word unavailable")}</h5></div>
+      ${metadata(entry)}
+    </div>${speaker(entry)}</header>
+    ${definitions(entry, level)}
     ${wordFamilyMarkup(entry.family)}
   </article>`;
 }
