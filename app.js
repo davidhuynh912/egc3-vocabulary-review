@@ -349,9 +349,10 @@ function flashView() {
             <span class="flash-word">${text(card.word)}</span>
             <span class="flash-hint">Tap to reveal</span>
           </div>
-          <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}">
+          <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}" ${revealed ? "" : "inert"}>
             <span class="flash-back-word">${text(card.word)}</span>
             ${metadata(card)}${definitions(card)}
+            ${wordFamilyMarkup(card.family)}
             <span class="flash-hint">Tap to hide</span>
           </div>
         </div>
@@ -383,7 +384,10 @@ function flipCard(button) {
   const shell = button.closest(".flash-card");
   shell.classList.toggle("revealed", revealed);
   shell.querySelector(".flash-front").setAttribute("aria-hidden", String(revealed));
-  shell.querySelector(".flash-back").setAttribute("aria-hidden", String(!revealed));
+  const back = shell.querySelector(".flash-back");
+  back.setAttribute("aria-hidden", String(!revealed));
+  back.inert = !revealed;
+  if (!revealed) back.querySelector(".word-family details")?.removeAttribute("open");
   button.setAttribute("aria-expanded", String(revealed));
   button.setAttribute("aria-label", `${card.word}. ${revealed ? "Hide" : "Reveal"} details`);
   if (revealed && !learned.has(card.id)) {
