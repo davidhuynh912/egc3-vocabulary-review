@@ -341,7 +341,7 @@ function flashView() {
   }
   const card = deck[cardIndex];
   const level = flashcardCefrLevels[card.id];
-  content.innerHTML = `<div class="panel">
+  content.innerHTML = `<div class="panel flash-panel">
     <div class="meter-label"><span>Card ${cardIndex + 1} of ${deck.length}</span><span data-card-progress></span></div>
     <progress value="0" max="${deck.length}" aria-label="Cards reviewed"></progress>
     <div class="flash-shell">
@@ -357,9 +357,13 @@ function flashView() {
             <span class="flash-hint">Tap to reveal</span>
           </div>
           <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}" ${revealed ? "" : "inert"}>
-            <span class="flash-back-word">${text(card.word)}</span>
-            ${metadata(card)}${definitions(card, level)}
-            ${wordFamilyMarkup(card.family)}
+            <div class="flash-back-scroll" role="region" aria-label="Flashcard definition" tabindex="0">
+              <div class="flash-back-content">
+                <span class="flash-back-word">${text(card.word)}</span>
+                ${metadata(card)}${definitions(card, level)}
+                ${wordFamilyMarkup(card.family)}
+              </div>
+            </div>
             <span class="flash-hint">Tap to hide</span>
           </div>
         </div>
@@ -392,9 +396,13 @@ function flipCard(button) {
   shell.classList.toggle("revealed", revealed);
   shell.querySelector(".flash-front").setAttribute("aria-hidden", String(revealed));
   const back = shell.querySelector(".flash-back");
+  if (!revealed && back.contains(document.activeElement)) button.focus({ preventScroll: true });
   back.setAttribute("aria-hidden", String(!revealed));
   back.inert = !revealed;
-  if (!revealed) back.querySelector(".word-family details")?.removeAttribute("open");
+  if (!revealed) {
+    back.querySelector(".word-family details")?.removeAttribute("open");
+    back.querySelector(".flash-back-scroll").scrollTop = 0;
+  }
   button.setAttribute("aria-expanded", String(revealed));
   button.setAttribute("aria-label", `${card.word}. ${revealed ? "Hide" : "Reveal"} details`);
   if (revealed && !learned.has(card.id)) {
@@ -787,7 +795,10 @@ content.addEventListener("click", event => {
   }
   if (mode === "mock-tests") handleMockClick(event);
   else if (mode === "grammar-practice") handleGrammarAction(event);
-  else handleAction(event);
+  else if (mode === "flashcards" && revealed && event.target.closest(".flash-back-content")
+    && !event.target.closest("summary") && !window.getSelection()?.toString()) {
+    flipCard(event.target.closest(".flash-card").querySelector(".flip-trigger"));
+  } else handleAction(event);
 });
 content.addEventListener("submit", event => {
   if (event.target.id !== "grammar-response") return;
