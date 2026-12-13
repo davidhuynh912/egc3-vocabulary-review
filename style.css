@@ -345,5 +345,5 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
   .filters { margin-bottom: 16px; }
 }
 @media (min-width: 1440px) {
-  .frame { width: min(100% - 96px, 1376px); }
+  .hub-main > .frame { width: min(100% - 64px, 1376px); margin-inline: 32px auto; }
 }
