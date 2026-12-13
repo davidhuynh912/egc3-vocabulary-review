@@ -2,7 +2,7 @@
 
 const mockTestBlueprints = [
   {
-    match: ["1-LS-10", "3-WR-4", "5-WR-7", "7-LS-6", "9-WR-8"],
+    match: ["1-LS-10", "8-LS-16", "5-WR-7", "7-LS-6", "9-WR-8"],
     family: [
       ["1-LS-4", "donor", "A single ___ gave enough money to buy all the books."],
       ["5-LS-4", "application", "Please send your job ___ by Friday."],
@@ -23,7 +23,7 @@ const mockTestBlueprints = [
     ],
   },
   {
-    match: ["2-WR-3", "4-LS-12", "6-LS-6", "8-LS-8", "10-WR-20"],
+    match: ["2-WR-3", "4-LS-12", "6-LS-6", "7-LS-31", "10-WR-20"],
     family: [
       ["2-WR-1", "farmer", "The ___ grew vegetables and sold them at the market."],
       ["6-WR-3", "comparison", "The report makes a ___ between two schools."],
@@ -44,7 +44,7 @@ const mockTestBlueprints = [
     ],
   },
   {
-    match: ["1-WR-4", "2-WR-8", "5-WR-12", "8-WR-9", "9-LS-6"],
+    match: ["1-WR-4", "2-WR-8", "5-WR-12", "8-WR-9", "9-LS-8"],
     family: [
       ["1-LS-6", "fortunately", "We missed the first bus, but ___ there was another one five minutes later."],
       ["7-WR-9", "calmly", "Even during the emergency, she spoke ___ and clearly."],
@@ -65,7 +65,7 @@ const mockTestBlueprints = [
     ],
   },
   {
-    match: ["1-LS-11", "3-LS-6", "4-WR-3", "7-WR-13", "10-LS-11"],
+    match: ["6-LS-32", "3-LS-6", "4-WR-3", "7-WR-13", "10-LS-11"],
     family: [
       ["3-WR-7", "valuable", "She gave me some ___ advice that saved me a lot of time."],
       ["8-LS-1", "affordable", "We chose a more ___ hotel because our budget was limited."],
@@ -86,7 +86,7 @@ const mockTestBlueprints = [
     ],
   },
   {
-    match: ["2-LS-12", "3-WR-11", "6-WR-8", "8-WR-3", "10-WR-5"],
+    match: ["2-LS-12", "3-WR-11", "8-LS-28", "8-WR-3", "10-WR-5"],
     family: [
       ["5-WR-8", "successful", "The first trial was a failure, but the second one was ___."],
       ["9-WR-2", "coastal", "Our bus stopped in several ___ towns along the sea."],
@@ -108,11 +108,69 @@ const mockTestBlueprints = [
   },
 ];
 
+const mockFinalMeanings = {
+  "8-LS-16": "the location and period a story takes place in",
+  "7-LS-31": "having a worth beyond any price you could put on it",
+  "9-LS-8": "to fit a device where it belongs and prepare it for operation",
+  "6-LS-32": "precise about one particular detail",
+  "8-LS-28": "exceptionally big in size or scale",
+};
+
+// Controlled variants of the four Final grammar tasks. The two time-clause
+// variants practise the same model answer with different cues.
+const mockFinalGrammar = [
+  {
+    lesson: "7-WR-129", type: "fill", level: "B2",
+    prompt: "My English lessons began three years ago, and I still take them. I ___.",
+    cue: "Use STUDY in the present perfect and FOR to show the duration.",
+    answers: ["have studied English for three years"],
+    explanation: "I have studied English for three years. The present perfect links the earlier start to now, and for introduces a duration.",
+  },
+  {
+    lesson: "8-WR-147", type: "choice", level: "B1",
+    prompt: "The schoolwork was already complete when I left to meet my friends. Which sentence puts the earlier action in the past perfect?",
+    cue: "",
+    answers: ["After I had finished my homework, I went out with my friends."],
+    distractors: [
+      "After I have finished my homework, I went out with my friends.",
+      "After I finish my homework, I went out with my friends.",
+      "After I had finished my homework, I go out with my friends.",
+    ],
+    explanation: "Had finished marks the earlier completed action. Went is the simple past for the later action.",
+  },
+  {
+    lesson: "9-LS-165", type: "choice", level: "B1",
+    prompt: "You find that someone took your bicycle overnight. Which sentence reports the theft in the simple past passive?",
+    cue: "",
+    answers: ["My bike was stolen last night."],
+    distractors: [
+      "My bike was stole last night.",
+      "My bike has stolen last night.",
+      "My bike has been stolen last night.",
+    ],
+    explanation: "Was stolen focuses on the bike. Last night is a finished past time, so the simple past passive fits.",
+  },
+  {
+    lesson: "10-WR-183", type: "fill", level: "B2",
+    prompt: "When Tom spoke, he was in the middle of preparing for his own test. Report ‘I’m studying for my test at the moment.’ Tom said ___.",
+    cue: "Backshift the verb. Use the one-word time reference meaning ‘at that time’.",
+    answers: ["that he was studying for his test then", "he was studying for his test then"],
+    explanation: "Tom said (that) he was studying for his test then. The verb backshifts to was studying, and then refers to the original moment.",
+  },
+  {
+    lesson: "8-WR-147", type: "fill", level: "B2",
+    prompt: "I stayed in until all the work my teacher had set was done. Then I left to spend time with my friends. After I ___, I went out with my friends.",
+    cue: "Use FINISH and ‘my homework’ to express what was already complete.",
+    answers: ["had finished my homework"],
+    explanation: "After I had finished my homework, I went out with my friends. Had finished locates the earlier action before the outing.",
+  },
+];
+
 const mockTypeDetails = {
   context: ["Vocabulary", "Vocabulary in context", "Choose the word or phrase that best completes the context."],
   match: ["Vocabulary", "Match words to meanings", "Choose one meaning for each word. Use each meaning once."],
   family: ["Vocabulary", "Word family", "Complete the sentence with a form of the word in brackets."],
-  choice: ["Grammar", "Multiple choice", "Choose the best answer to complete the sentence."],
+  choice: ["Grammar", "Multiple choice", "Choose the best answer."],
   fill: ["Grammar", "Fill in the blank", "Write the words or punctuation that belong in the blank."],
   correction: ["Grammar", "Correct an error", "Read the sentence with the error and choose the corrected version."],
   apply: ["Grammar", "Rewrite the sentence", "Write the full sentence or sentences as instructed."],
@@ -208,17 +266,26 @@ function buildMockTest(testIndex) {
     return { type, level: "B2", unit: lesson.unit, section: lesson.section,
       prompt, cue, options, answers, explanation: note ?? noteOrDistractors };
   });
+  const adapted = mockFinalGrammar[testIndex];
+  const [unit, section] = adapted.lesson.split("-");
   const grammar = Object.keys(grammarExerciseTypes).flatMap(type => [...forms, ...appliedForms, ...rewrites].filter(question => question.type === type));
+  const index = grammar.findIndex(question => question.unit === Number(unit) && question.section === section
+    && question.type === adapted.type && question.level === adapted.level);
+  if (index === -1) throw new Error(`No matching grammar slot for mock test ${testIndex + 1}`);
+  const options = adapted.distractors ? shuffle([...adapted.answers, ...adapted.distractors])
+    .map(value => ({ value, label: value })) : [];
+  grammar[index] = { ...grammar[index], ...adapted, options };
   return [...familiar, ...extended, ...matching, ...wordFamilies, ...grammar];
 }
 
 function mockVocabularyQuestion(id, prompt, choices, level, explanation, type = "context") {
   const entry = entries.get(id);
+  const meaning = id => mockFinalMeanings[id] ?? entries.get(id).en;
   return { type, level, unit: entry.unit, section: entry.section, prompt, cue: "",
     options: (type === "match" ? choices : shuffle(choices)).map(id => ({
-      value: id, label: type === "match" ? entries.get(id).en : britishSpellings[id] ?? entries.get(id).word,
+      value: id, label: type === "match" ? meaning(id) : britishSpellings[id] ?? entries.get(id).word,
     })),
-    answers: [id], explanation: explanation || `${britishSpellings[id] ?? entry.word} means ${entry.en}.` };
+    answers: [id], explanation: explanation || `${britishSpellings[id] ?? entry.word} means ${type === "match" ? meaning(id) : entry.en}.` };
 }
 
 function mockCorrect(question, response) {
