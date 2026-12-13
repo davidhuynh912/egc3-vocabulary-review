@@ -187,11 +187,27 @@ function definitions(entry) {
   </div>`;
 }
 
+function wordFamilyMarkup(family = "") {
+  const forms = family.split(/\r?\n/).map(form => form.trim()).filter(form => form && !/^[-–—]+$/.test(form));
+  if (!forms.length) return "";
+  const list = items => `<ul class="word-family-forms" role="list">
+    ${items.map(form => `<li>${text(form)}</li>`).join("")}</ul>`;
+  const remaining = forms.slice(2);
+  return `<div class="word-family">
+    <h6>Word Family</h6>
+    ${list(forms.slice(0, 2))}
+    ${remaining.length ? `<details><summary>
+      <span class="word-family-more">Show ${remaining.length} more</span>
+      <span class="word-family-less">Show less</span>
+    </summary>${list(remaining)}</details>` : ""}
+  </div>`;
+}
+
 function wordCard(entry) {
   return `<article class="word-card">
     <header class="word-head"><div><h5>${text(entry.word || "Word unavailable")}</h5>${metadata(entry)}</div>${speaker(entry)}</header>
     ${definitions(entry)}
-    ${entry.family && entry.family !== "—" ? `<details class="word-family"><summary>Word family</summary><p>${text(entry.family)}</p></details>` : ""}
+    ${wordFamilyMarkup(entry.family)}
   </article>`;
 }
 

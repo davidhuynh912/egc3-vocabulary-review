@@ -128,9 +128,15 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .definitions p[lang="vi"] { color: #304f75; }
 .field { display: inline-block; font-size: .73rem; font-weight: 800; color: #516589; margin-right: 7px; vertical-align: .08em; }
 .example { margin-top: 10px; background: #f2f5fc; padding: 9px 10px; border-radius: 8px; color: #3f506b; }
-.word-family { margin-top: 8px; color: #44577d; }
-.word-family summary { cursor: pointer; width: fit-content; font-size: .87rem; }
-.word-family p { white-space: pre-wrap; margin-top: 5px; }
+.word-family { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--edge); }
+.word-family h6 { margin: 0; color: var(--strong-blue); font-size: .87rem; }
+.word-family-forms { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 0; padding: 0; list-style: none; }
+.word-family-forms li { padding: 3px 8px; border-radius: 6px; background: #edf2ff; color: #34486f; font-size: .88rem; overflow-wrap: anywhere; }
+.word-family summary { cursor: pointer; width: fit-content; padding-block: 4px; color: var(--strong-blue); font-size: .87rem; }
+.word-family details:not([open]) .word-family-less, .word-family details[open] .word-family-more { display: none; }
+@media (pointer: coarse) {
+  .word-family summary { min-height: 44px; padding-block: 11px; }
+}
 .panel { padding: clamp(16px, 3.5vw, 30px); }
 .grammar-lessons { display: grid; gap: 14px; margin-top: 12px; }
 .grammar-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
