@@ -179,9 +179,13 @@ function metadata(entry) {
     ${spelling ? `<span class="alternate-spelling">UK spelling <strong>${text(spelling)}</strong></span>` : ""}</span>`;
 }
 
-function definitions(entry) {
+function cefrBadge(level) {
+  return level ? `<span class="flash-cefr" aria-label="CEFR ${text(level)}">${text(level)}</span>` : "";
+}
+
+function definitions(entry, level = "") {
   return `<div class="definitions">
-    <p><span class="field">EN</span>${text(entry.en || "Unavailable")}</p>
+    <p><span class="field">EN</span>${level ? `${cefrBadge(level)} ` : ""}${text(entry.en || "Unavailable")}</p>
     <p lang="vi"><span class="field" lang="en">VI</span>${text(entry.vi || "Không có")}</p>
     <p class="example"><span class="field">EXAMPLE</span><span>${text(entry.example || "Unavailable")}</span></p>
   </div>`;
@@ -336,6 +340,7 @@ function flashView() {
     return;
   }
   const card = deck[cardIndex];
+  const level = flashcardCefrLevels[card.id];
   content.innerHTML = `<div class="panel">
     <div class="meter-label"><span>Card ${cardIndex + 1} of ${deck.length}</span><span data-card-progress></span></div>
     <progress value="0" max="${deck.length}" aria-label="Cards reviewed"></progress>
@@ -346,12 +351,14 @@ function flashView() {
           aria-label="${text(card.word)}. ${revealed ? "Hide" : "Reveal"} details"></button>
         <div class="flash-rotor">
           <div class="flash-face flash-front" aria-hidden="${revealed}">
-            <span class="flash-word">${text(card.word)}</span>
+            <div class="flash-front-heading">
+              ${cefrBadge(level)}<span class="flash-word">${text(card.word)}</span>
+            </div>
             <span class="flash-hint">Tap to reveal</span>
           </div>
           <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}" ${revealed ? "" : "inert"}>
             <span class="flash-back-word">${text(card.word)}</span>
-            ${metadata(card)}${definitions(card)}
+            ${metadata(card)}${definitions(card, level)}
             ${wordFamilyMarkup(card.family)}
             <span class="flash-hint">Tap to hide</span>
           </div>
