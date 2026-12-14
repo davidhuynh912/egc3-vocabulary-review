@@ -214,7 +214,7 @@ function wordCard(entry) {
       <div class="word-title">${cefrBadge(level)}<h5>${text(entry.word || "Word unavailable")}</h5></div>
       ${metadata(entry)}
     </div>${speaker(entry)}</header>
-    ${definitions(entry, level)}
+    ${definitions(entry)}
     ${wordFamilyMarkup(entry.family)}
   </article>`;
 }
