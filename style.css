@@ -278,7 +278,15 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .mock-score-panel {
   display: grid; grid-template-columns: minmax(205px, 28%) minmax(0, 1fr);
   align-items: center; gap: clamp(20px, 3vw, 40px);
+  scroll-margin-top: 14px;
 }
+.mock-back-to-top {
+  position: fixed; z-index: 5; min-height: 44px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  box-shadow: 0 4px 16px #192c5430;
+}
+.mock-results { padding-bottom: 52px; }
 .mock-score-summary .question { margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 1.8rem); }
 .mock-result-map h4 { margin: 0 0 10px; }
 .mock-result-numbers {
