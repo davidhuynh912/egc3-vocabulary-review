@@ -122,9 +122,9 @@ function mockResults(attempt) {
   const statuses = correct.map((right, index) =>
     right ? "Correct" : responses[index]?.trim() ? "Incorrect" : "Unanswered");
   const resultNumbers = statuses.map((status, index) => `
-    <button type="button" class="${correct[index] ? "correct" : "missed"}"
+    <button type="button" class="${status.toLowerCase()}"
       data-mock-action="result" data-value="${index}" aria-label="Question ${index + 1}, ${status}">
-      ${index + 1}<span aria-hidden="true">${correct[index] ? "✓" : "×"}</span>
+      ${index + 1}
     </button>`).join("");
   const results = questions.map((question, index) => {
     const response = responses[index]?.trim();
@@ -137,14 +137,21 @@ function mockResults(attempt) {
       ${right ? "" : `<p>Correct answer: <strong>${text(mockAnswerLabel(question, question.answers[0]))}</strong></p><p>${text(question.explanation)}</p>`}
     </article>`;
   }).join("");
-  return `<section class="panel mock-step">
-    <h4 class="question" data-mock-question tabindex="-1">Score ${score}/40</h4>
-    <p>Vocabulary ${vocabularyScore}/20 · Grammar ${score - vocabularyScore}/20</p>
-    <div class="mock-result-map">
-      <p id="mock-results-guide">Select a question to review it.</p>
-      <div class="mock-numbers mock-result-numbers" role="group" aria-label="Question results" aria-describedby="mock-results-guide">${resultNumbers}</div>
+  return `<section class="panel mock-step mock-score-panel">
+    <div class="mock-score-summary">
+      <h4 class="question" data-mock-question tabindex="-1">Score ${score}/40</h4>
+      <p>Vocabulary ${vocabularyScore}/20 · Grammar ${score - vocabularyScore}/20</p>
+      <div class="controls">${mockButton("retry", "Retry this test", { primary: true })}</div>
     </div>
-    <div class="controls">${mockButton("retry", "Retry this test", { primary: true })}</div>
+    <div class="mock-result-map">
+      <h4 id="mock-result-title">Review questions</h4>
+      <div class="mock-numbers mock-result-numbers" role="group" aria-labelledby="mock-result-title">${resultNumbers}</div>
+      <ul class="mock-result-legend" aria-label="Result colours" role="list">
+        <li class="correct">Correct</li>
+        <li class="incorrect">Incorrect</li>
+        <li class="unanswered">Unanswered</li>
+      </ul>
+    </div>
   </section>
   <div class="mock-results">${results}</div>`;
 }

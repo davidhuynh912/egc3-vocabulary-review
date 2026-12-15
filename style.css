@@ -275,19 +275,30 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 }
 .mock-numbers button.answered { background: #dfe9ff; color: #283f9e; font-weight: 700; }
 .mock-numbers button[aria-current] { border: 2px solid var(--blue); }
-.mock-result-map { margin: 16px 0; }
-.mock-result-map p { color: var(--muted); }
+.mock-score-panel {
+  display: grid; grid-template-columns: minmax(205px, 28%) minmax(0, 1fr);
+  align-items: center; gap: clamp(20px, 3vw, 40px);
+}
+.mock-score-summary .question { margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 1.8rem); }
+.mock-result-map h4 { margin: 0 0 10px; }
 .mock-result-numbers {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  gap: 6px; max-width: 620px;
+  gap: 6px; margin: 0;
 }
 .mock-result-numbers button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
   min-height: 44px; padding: 0 3px; font-weight: 700;
 }
-.mock-result-numbers button.correct { background: #e8f7ef; color: #164f39; border-color: #a9d8c0; }
-.mock-result-numbers button.missed { background: #ffe5e7; color: #822f40; border-color: #ecc3cb; }
+.mock-result-legend {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;
+}
+.mock-result-legend li { padding: 3px 7px; border-radius: 6px; font-size: .85rem; }
+.mock-result-map .correct { background: #e8f7ef; color: #164f39; border-color: #a9d8c0; }
+.mock-result-map .incorrect { background: #ffe5e7; color: #822f40; border-color: #ecc3cb; }
+.mock-result-map .unanswered { background: #edf0f3; color: #45546a; border-color: #d9e0e8; }
 .mock-result-numbers button:hover { border-color: currentColor; }
+@media (max-width: 720px) {
+  .mock-score-panel { grid-template-columns: minmax(0, 1fr); }
+}
 .mock-fields { display: grid; gap: 8px; margin: 12px 0; padding: 0; min-width: 0; border: 0; }
 .mock-fields select, .mock-fields textarea, .mock-fields input[type="text"] {
   display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
