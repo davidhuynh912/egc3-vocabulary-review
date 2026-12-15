@@ -275,6 +275,19 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 }
 .mock-numbers button.answered { background: #dfe9ff; color: #283f9e; font-weight: 700; }
 .mock-numbers button[aria-current] { border: 2px solid var(--blue); }
+.mock-result-map { margin: 16px 0; }
+.mock-result-map p { color: var(--muted); }
+.mock-result-numbers {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px; max-width: 620px;
+}
+.mock-result-numbers button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 44px; padding: 0 3px; font-weight: 700;
+}
+.mock-result-numbers button.correct { background: #e8f7ef; color: #164f39; border-color: #a9d8c0; }
+.mock-result-numbers button.missed { background: #ffe5e7; color: #822f40; border-color: #ecc3cb; }
+.mock-result-numbers button:hover { border-color: currentColor; }
 .mock-fields { display: grid; gap: 8px; margin: 12px 0; padding: 0; min-width: 0; border: 0; }
 .mock-fields select, .mock-fields textarea, .mock-fields input[type="text"] {
   display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
@@ -289,7 +302,8 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .mock-choices label:has(input:checked) { border-color: var(--blue); background: #edf2ff; }
 .mock-choices input { width: 17px; height: 17px; margin: 4px 0 0; accent-color: var(--blue); }
 .mock-result h4 { margin: 6px 0; }
-.mock-result { overflow-wrap: anywhere; }
+.mock-result { overflow-wrap: anywhere; scroll-margin-top: 14px; }
+.mock-result:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
 .mock-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 620px) {
   .mock-navigator { grid-template-columns: minmax(0, 1fr); }

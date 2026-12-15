@@ -119,12 +119,19 @@ function mockResults(attempt) {
   const correct = questions.map((question, index) => mockCorrect(question, responses[index]));
   const score = mockScore(attempt);
   const vocabularyScore = correct.slice(0, 20).filter(Boolean).length;
+  const statuses = correct.map((right, index) =>
+    right ? "Correct" : responses[index]?.trim() ? "Incorrect" : "Unanswered");
+  const resultNumbers = statuses.map((status, index) => `
+    <button type="button" class="${correct[index] ? "correct" : "missed"}"
+      data-mock-action="result" data-value="${index}" aria-label="Question ${index + 1}, ${status}">
+      ${index + 1}<span aria-hidden="true">${correct[index] ? "✓" : "×"}</span>
+    </button>`).join("");
   const results = questions.map((question, index) => {
     const response = responses[index]?.trim();
     const right = correct[index];
-    return `<article class="panel mock-result">
-      <p class="quiz-meta"><span>Question ${index + 1} · ${mockTypeDetails[question.type][0]} · ${question.level}</span>
-        <span>${right ? "Correct" : response ? "Incorrect" : "Unanswered"}</span></p>
+    return `<article class="panel mock-result" data-mock-result="${index}" tabindex="-1" aria-labelledby="mock-result-label-${index}">
+      <p class="quiz-meta" id="mock-result-label-${index}"><span>Question ${index + 1} · ${mockTypeDetails[question.type][0]} · ${question.level}</span>
+        <span>${statuses[index]}</span></p>
       <h4>${mockPrompt(question.prompt)}</h4>
       <p>Your answer: <strong>${response ? text(mockAnswerLabel(question, response)) : "—"}</strong></p>
       ${right ? "" : `<p>Correct answer: <strong>${text(mockAnswerLabel(question, question.answers[0]))}</strong></p><p>${text(question.explanation)}</p>`}
@@ -133,6 +140,10 @@ function mockResults(attempt) {
   return `<section class="panel mock-step">
     <h4 class="question" data-mock-question tabindex="-1">Score ${score}/40</h4>
     <p>Vocabulary ${vocabularyScore}/20 · Grammar ${score - vocabularyScore}/20</p>
+    <div class="mock-result-map">
+      <p id="mock-results-guide">Select a question to review it.</p>
+      <div class="mock-numbers mock-result-numbers" role="group" aria-label="Question results" aria-describedby="mock-results-guide">${resultNumbers}</div>
+    </div>
     <div class="controls">${mockButton("retry", "Retry this test", { primary: true })}</div>
   </section>
   <div class="mock-results">${results}</div>`;
@@ -142,6 +153,12 @@ function handleMockClick(event) {
   const button = event.target.closest("[data-mock-action]");
   if (!button) return;
   const action = button.dataset.mockAction;
+  if (action === "result") {
+    const result = content.querySelector(`[data-mock-result="${Number(button.dataset.value)}"]`);
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: "start" });
+    return;
+  }
   if (action === "list") activeMock = null;
   if (action === "open") activeMock = Number(button.dataset.value);
   if (activeMock !== null && (action === "retry" || !mockAttempts.has(activeMock))) {
